@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
+import { ui } from "@clerk/ui";
+import { dark } from "@clerk/ui/themes";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,7 +26,34 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ClerkProvider
+          ui={ui}
+          signInUrl={process.env.NEXT_PUBLIC_CLERK_SIGN_IN_URL || "/sign-in"}
+          signUpUrl={process.env.NEXT_PUBLIC_CLERK_SIGN_UP_URL || "/sign-up"}
+          appearance={{
+            theme: dark,
+            variables: {
+              colorBackground: "var(--background)",
+              colorForeground: "var(--foreground)",
+              colorPrimary: "var(--primary)",
+              colorPrimaryForeground: "var(--primary-foreground)",
+              colorNeutral: "var(--foreground)",
+              colorMuted: "var(--muted)",
+              colorMutedForeground: "var(--muted-foreground)",
+              colorInput: "var(--input)",
+              colorInputForeground: "var(--foreground)",
+              colorBorder: "var(--border)",
+              colorRing: "var(--ring)",
+              colorDanger: "var(--destructive)",
+              fontFamily: "var(--font-sans)",
+              fontFamilyMono: "var(--font-mono)",
+            },
+          }}
+        >
+          {children}
+        </ClerkProvider>
+      </body>
     </html>
   );
 }

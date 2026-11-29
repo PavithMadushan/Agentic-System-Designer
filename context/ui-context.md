@@ -28,8 +28,8 @@ hex values.]
 
 | Role      | Font              | Variable      |
 | --------- | ----------------- | ------------- |
-| UI text   | [e.g. Geist Sans] | `--font-sans` |
-| Code/mono | [e.g. Geist Mono] | `--font-mono` |
+| UI text   | Geist Sans       | `--font-sans` |
+| Code/mono | Geist Mono       | `--font-mono` |
 
 ## Border Radius
 

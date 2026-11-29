@@ -6,7 +6,7 @@
 | --------- | --------------------------- | ------ |
 | Framework | [e.g. Next.js + TypeScript] | [Role] |
 | UI        | [e.g. Tailwind + shadcn/ui] | [Role] |
-| Auth      | [e.g. Clerk]                | [Role] |
+| Auth      | Clerk                       | Authentication and session management |
 | Database  | [e.g. Prisma + PostgreSQL]  | [Role] |
 | [Layer]   | [Technology]                | [Role] |
 
@@ -26,12 +26,9 @@
 
 ## Auth and Access Model
 
-- [How authentication works — e.g. Every user signs in
-  via Clerk]
-- [How ownership works — e.g. Every project has a single
-  owner]
-- [How access control works — e.g. Only the owner or a
-  collaborator can mutate project resources]
+- Clerk manages user sessions and authentication through its Next.js integration.
+- Sign-in and sign-up pages are public. The root `/` route is also allowed through the root `proxy.ts` because it only performs a session-aware redirect: authenticated users go to `/editor`, and signed-out users go to `/sign-in`. All other routes are protected by the proxy.
+- Project ownership and collaborator access are not implemented yet.
 
 ## Invariants
 
