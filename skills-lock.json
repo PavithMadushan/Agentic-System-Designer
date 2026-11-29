@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "clerk-android": {
+      "source": "clerk/skills",
+      "commit": "0a5a49e6fe3d57c34d307a17e0f711ccd63fb409",
+      "sourceType": "github",
+      "skillPath": "skills/clerk-android/SKILL.md",
+      "computedHash": "3821d360b1c6ef6ae40d538c1867cbd61ac76c8ab27c6ffa23eddddb89aa9917"
+    }
+  }
+}
