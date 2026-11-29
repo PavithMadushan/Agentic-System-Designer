@@ -9,7 +9,7 @@ change.
 
 ## Current Goal
 
-- Implement the editor shell specified in `context/feature-specs/02-editor.md`.
+- Refined the auth screen layout and typography to match the screenshot and `context/ui-context.md`.
 
 ## Completed
 
@@ -17,6 +17,12 @@ change.
 - Editor navbar, floating project sidebar, and editor shell implemented from `02-editor.md`.
 - Existing dialog title, description, and footer pattern confirmed for future dialogs.
 - Installed `lucide-react` for the specified icons.
+- Clerk provider, dark appearance mapping, sign-in/sign-up pages, root redirects, default route protection, and editor user menu implemented.
+- Installed `@clerk/ui` for the bundled Clerk UI and dark theme.
+- Updated the auth feature spec to require equal desktop panels, a distinct surface color, and documented Geist font tokens.
+- Auth pages now use an equal desktop split with the existing `bg-card` surface on the left and `bg-background` on the right.
+- Geist Sans and Geist Mono are wired to `--font-sans` and `--font-mono` and applied to app and Clerk typography.
+- Fixed the logout RSC navigation fallback by allowing the redirect-only `/` entry point through the Clerk proxy; the root server page still checks the session and redirects to `/editor` or `/sign-in`.
 
 ## In Progress
 
@@ -24,7 +30,7 @@ change.
 
 ## Next Up
 
-- Continue with the next editor feature spec when it is ready.
+- Continue with the next feature spec when it is ready.
 
 ## Open Questions
 
@@ -37,8 +43,12 @@ change.
 
 ## Session Notes
 
-- `02-editor.md` defines the editor navbar, floating project sidebar, and reusable dialog content pattern. No actual dialogs or project creation behavior are in scope.
-- Added the responsive editor shell, navbar, and floating project sidebar. The shell controls the sidebar state; the right navbar section stays empty, and both project tabs show empty states.
-- Reused the existing dialog title, description, and footer primitives; no actual dialog was added.
-- Installed `lucide-react` for the required sidebar, close, and new-project icons.
-- `npx tsc --noEmit`, `npm run lint`, and `npm run build` pass.
+- `03-auth.md` specifies Clerk's dark theme, CSS variable based appearance, sign-in/sign-up screens, root redirects, default-protected routes, and the editor navbar UserButton.
+- Clerk Next.js was already a project dependency; `.env.local` has the existing publishable and secret keys. The sign-in/sign-up URL variables are not defined locally, so the standard Clerk URL variable names are honored when set, with `/sign-in` and `/sign-up` as route defaults. No environment file values were changed.
+- Added `<Suspense>` around Clerk's path-aware form components to support the installed Next.js Cache Components prerender model; marked the root redirect and auth pages as non-instant where necessary.
+- TypeScript, lint, and `npm run build` pass.
+- Screenshot follow-up: auth panels should use an exact 50/50 split on large screens, the left panel should use the existing surface token, and typography should use the documented Geist tokens.
+- UI problem checks report no errors in the updated auth layout, root layout, or global stylesheet.
+- `npm run build` passes after the layout and typography updates.
+- Logout issue analysis: Clerk's built-in `UserButton` navigates to `/` after sign-out. Proxy protection intercepted this RSC navigation at the same time the session was being cleared, while `app/page.tsx` already owns the authenticated/unauthenticated redirect. `/` now bypasses proxy protection and remains a redirect-only session checked entry point; all other non-auth routes remain protected.
+- `npm run build` passes after the logout routing fix.

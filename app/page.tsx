@@ -1,9 +1,9 @@
-import { EditorShell } from "@/components/editor/editor-shell";
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  return (
-    <EditorShell>
-      <main className="min-h-[calc(100vh-3.5rem)]" />
-    </EditorShell>
-  );
+export const instant = false;
+
+export default async function Home() {
+  const { userId } = await auth();
+  redirect(userId ? "/editor" : "/sign-in");
 }

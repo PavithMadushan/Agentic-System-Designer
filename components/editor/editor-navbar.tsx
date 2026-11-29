@@ -1,6 +1,7 @@
 "use client";
 
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { UserButton } from "@clerk/nextjs";
 
 import { Button } from "@/components/ui/button";
 
@@ -33,7 +34,9 @@ export function EditorNavbar({
 
         <div className="text-center text-sm font-medium">Ghost AI</div>
 
-        <div aria-hidden="true" className="justify-self-end" />
+        <div className="flex justify-self-end">
+          <UserButton />
+        </div>
       </div>
     </header>
   );
