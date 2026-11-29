@@ -9,22 +9,22 @@ change.
 
 ## Current Goal
 
-- Implement the design system and shadcn/ui primitive components defined in `context/feature-specs/01-design-system.md`.
+- Implement the editor shell specified in `context/feature-specs/02-editor.md`.
 
 ## Completed
 
 - Initial Next.js boilerplate cleanup.
+- Editor navbar, floating project sidebar, and editor shell implemented from `02-editor.md`.
+- Existing dialog title, description, and footer pattern confirmed for future dialogs.
+- Installed `lucide-react` for the specified icons.
 
 ## In Progress
 
-- Install and configure shadcn/ui.
-- Add Button, Card, Dialog, Input, Tabs, Textarea, and ScrollArea primitives.
-- Add the shared `cn()` utility and `lucide-react`.
-- The npm registry is currently unreachable, so the shadcn CLI and `lucide-react` package installation remain pending; local shadcn-compatible primitives and configuration are in place.
+- None.
 
 ## Next Up
 
-- Install the official shadcn CLI output and `lucide-react` when npm registry access is available, then re-run verification.
+- Continue with the next editor feature spec when it is ready.
 
 ## Open Questions
 
@@ -37,7 +37,8 @@ change.
 
 ## Session Notes
 
-- Design-system implementation started from `01-design-system.md`.
-- Added `components.json`, dark design tokens, `lib/utils.ts`, and local primitives for Button, Card, Dialog, Input, Tabs, Textarea, and ScrollArea.
+- `02-editor.md` defines the editor navbar, floating project sidebar, and reusable dialog content pattern. No actual dialogs or project creation behavior are in scope.
+- Added the responsive editor shell, navbar, and floating project sidebar. The shell controls the sidebar state; the right navbar section stays empty, and both project tabs show empty states.
+- Reused the existing dialog title, description, and footer primitives; no actual dialog was added.
+- Installed `lucide-react` for the required sidebar, close, and new-project icons.
 - `npx tsc --noEmit`, `npm run lint`, and `npm run build` pass.
-- `npx shadcn@latest` and npm registry requests failed with `ENOTFOUND registry.npmjs.org`; `lucide-react` is not installed yet.

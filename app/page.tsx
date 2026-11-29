@@ -1,10 +1,9 @@
-import { Button } from "@/components/ui/button";
+import { EditorShell } from "@/components/editor/editor-shell";
 
 export default function Home() {
   return (
-  <div className="flex h-screen items-center justify-center">
-    <p>Ghost AI</p>
-  <Button>Click me</Button>
-  </div>
-  )
+    <EditorShell>
+      <main className="min-h-[calc(100vh-3.5rem)]" />
+    </EditorShell>
+  );
 }
