@@ -52,3 +52,6 @@ change.
 - `npm run build` passes after the layout and typography updates.
 - Logout issue analysis: Clerk's built-in `UserButton` navigates to `/` after sign-out. Proxy protection intercepted this RSC navigation at the same time the session was being cleared, while `app/page.tsx` already owns the authenticated/unauthenticated redirect. `/` now bypasses proxy protection and remains a redirect-only session checked entry point; all other non-auth routes remain protected.
 - `npm run build` passes after the logout routing fix.
+- Implemented `04-project-dialogs.md`: editor home empty state, dedicated project dialog hook, create/rename/delete dialogs, live slug preview, rename autofocus and Enter submission, mock owned/shared project data, and owned-project-only sidebar actions.
+- Mobile project sidebar backdrop behavior remains wired through the existing outside-click scrim.
+- `npm run lint`, `tsc --noEmit`, and `npm run build` pass after the project dialogs implementation.
