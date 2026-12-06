@@ -1,0 +1,33 @@
+// use prisma-8
+
+enum ProjectStatus {
+  DRAFT
+  ARCHIVED
+}
+
+model Project {
+  id             String                @id @onCreate(cuid(2))
+  ownerId        String
+  name           String
+  description    String?
+  status         ProjectStatus         @default(DRAFT)
+  canvasJsonPath String
+  createdAt      temporal.CreatedAt
+  updatedAt      temporal.UpdatedAt
+  collaborators  ProjectCollaborator[]
+
+  @@index([ownerId])
+  @@index([createdAt])
+}
+
+model ProjectCollaborator {
+  id                String  @id @onCreate(cuid(2))
+  projectId         String
+  collaboratorEmail String
+  createdAt         temporal.CreatedAt
+  project           Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, collaboratorEmail])
+  @@index([collaboratorEmail])
+  @@index([projectId, createdAt])
+}
