@@ -9,7 +9,7 @@ change.
 
 ## Current Goal
 
-- Refined the auth screen layout and typography to match the screenshot and `context/ui-context.md`.
+- Finish Prisma project data contract, client singleton, and first migration from `05-prisma.md` once the configured database is reachable.
 
 ## Completed
 
@@ -26,11 +26,11 @@ change.
 
 ## In Progress
 
-- None.
+- Database application of the Prisma migration is pending because the configured database connection is unreachable.
 
 ## Next Up
 
-- Continue with the next feature spec when it is ready.
+- Re-run `npx prisma db migrate` after restoring the configured database connection, then continue with the next feature spec.
 
 ## Open Questions
 
@@ -55,3 +55,7 @@ change.
 - Implemented `04-project-dialogs.md`: editor home empty state, dedicated project dialog hook, create/rename/delete dialogs, live slug preview, rename autofocus and Enter submission, mock owned/shared project data, and owned-project-only sidebar actions.
 - Mobile project sidebar backdrop behavior remains wired through the existing outside-click scrim.
 - `npm run lint`, `tsc --noEmit`, and `npm run build` pass after the project dialogs implementation.
+- The repository is configured for Prisma 8's contract-first workflow, so this feature uses the configured `prisma/` contract directory, `contract emit`, and `migration plan`/`db migrate` commands while still providing the requested `lib/prisma.ts` Prisma Client singleton.
+- Prisma 8 requires a contract file path rather than the starter directory path; `prisma.config.ts` now targets `prisma/models/project.prisma`.
+- Contract emission and the initial migration plan succeed. Applying the migration is currently blocked by the configured database connection (`DRIVER.CONNECTION_FAILED`); the migration remains available at `migrations/app/20261206T1704_initial_project_data` for application once the database is reachable.
+- The repository's Prisma 8 package does not provide a generated legacy `@prisma/client` export; the singleton uses its installed default client entry point and preserves the specified adapter selection, while Prisma 8's generated contract remains the active data runtime.
